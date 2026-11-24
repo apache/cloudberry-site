@@ -57,16 +57,18 @@ The item descriptions are quoted from the model page.
 | Community | CO10 - CO70 | 7 | 0 | 0 |
 | Consensus Building | CS10 - CS50 | 5 | 0 | 0 |
 | Independence | IN10 - IN20 | 2 | 0 | 0 |
-| Trademarks and Branding | TB10 - TB40 | 2 | 2 | 0 |
-| **Total** | **38** | **36** | **2** | **0** |
+| Trademarks and Branding | TB10 - TB40 | 3 | 1 | 0 |
+| **Total** | **38** | **37** | **1** | **0** |
 
 The open points, in short:
 
-1. **Trademarks (TB20, TB30).** The project's former domain,
+1. **Former domain (TB20).** The project's former domain,
    `cloudberrydb.org`, lapsed after the donation and was registered again in
-   January 2026 by an unrelated party. One trademark registration for the
-   former name (CLOUDBERRYDB, China) is still held by the donor, and the PPMC
-   is discussing how to handle it.
+   January 2026 by an unrelated party.
+
+One item is settled but not yet complete: the donor's trademark registration
+for the former name (CLOUDBERRYDB, China) will be assigned to the ASF after
+graduation, following the process given by ASF Brand Management (TB30).
 
 ## Code
 
@@ -143,7 +145,7 @@ The open points, in short:
 |--|--|--|--|
 | TB10 | The project uses "Apache Foo™" as the project and software product name consistently, with appropriate trademark attributions. | **Yes** | The website, the repositories, and the release artifacts use "Apache Cloudberry (Incubating)". The home page uses the ™ mark, and the footer carries the incubation disclaimer and a trademark attribution that names Apache Cloudberry and its logo. |
 | TB20 | The project's primary homepage is at projectname.apache.org. When exceptions exist to use alternate domains for any purpose, any non-apache.org domain names are owned by the ASF. | **Partially met** | The homepage is [cloudberry.apache.org](https://cloudberry.apache.org/), and it is the only address the project has promoted during incubation. **Gap**: `cloudberrydb.org`, the domain the project used before it joined the ASF, is not controlled by the project or the ASF. According to the PPMC member who handled it, the donor stopped renewing the domain in 2025, after the donation to the ASF. Until that registration ended, `cloudberrydb.org` redirected to `cloudberry.apache.org`. WHOIS shows that it was registered again on 2026-01-31 through NameCheap with a privacy service, so the current registrant is an unrelated party that we cannot identify. It serves a page titled "Cloud Berry DB". Checked on 2026-11-17: the main repository, the website repository, and the Apache Cloudberry blog contain no links to the old domain. Some third-party pages, such as old mirrors and directories, may still point to it. Also, the community calendar is held under a Gmail account, not an ASF resource. |
-| TB30 | The ASF has trademark rights, including any registrations, to the project name, logo, and any other major branding elements. | **Partially met** | The podling name search was approved ([PODLINGNAMESEARCH-227](https://issues.apache.org/jira/browse/PODLINGNAMESEARCH-227)), and the logo is hosted on the [ASF logos site](https://www.apache.org/logos/#cloudberry). One trademark registration related to the project's former name exists outside the ASF: the word mark CLOUDBERRYDB in China, registration No. 76837513, Class 42. It was registered on 2024-09-07, before the project entered the Incubator, and is valid until 2034-09-06. It is held by the donor, HashData. Source: the official [CNIPA trademark search](https://wcjs.sbj.cnipa.gov.cn) (data as of 2026-11-15, status registered) and Trademark Gazette No. 1902. According to the donor, it holds no other trademark registration or application related to the project: none in another class, none for the logo, and none for "Cloudberry Database". The donation used the standard [ASF Software Grant Agreement](https://www.apache.org/licenses/software-grant-template.pdf), which grants copyright and patent licenses and contains no trademark license or assignment, so this registration was not transferred to the ASF. The PPMC is discussing how to resolve this (assignment to the ASF or cancellation) and will consult ASF Brand Management. This is to be resolved before graduation. |
+| TB30 | The ASF has trademark rights, including any registrations, to the project name, logo, and any other major branding elements. | **Yes** | The podling name search was approved ([PODLINGNAMESEARCH-227](https://issues.apache.org/jira/browse/PODLINGNAMESEARCH-227)), and the logo is hosted on the [ASF logos site](https://www.apache.org/logos/#cloudberry). The donor, HashData, holds one Chinese trademark registration for the project's former name, CLOUDBERRYDB, made before the project entered the Incubator and not covered by the Software Grant. Following the process ASF Brand Management gave for this case, HashData has stated that it intends to donate the mark to the ASF, and the transfer will start right after graduation. The model's footnote asks for such transfers to be completed before graduation; we follow Brand Management's process instead. Private list threads (ASF login required): [1](https://lists.apache.org/thread/rs5139wn065jm4m8orzl9pmo3nm2pwrb), [2](https://lists.apache.org/thread/k2y7rwy562kbnb5t2nrlcnqdk2m66228). |
 | TB40 | The project monitors for any major misuses of their project's brand by others, and reports any potential misuses to Brand Management. | **Yes** | The PPMC is responsible for the podling's brand, as stated in the [November 2026 Incubator report](https://cwiki.apache.org/confluence/display/INCUBATOR/November2026). The site has [brand guidelines](/community/brand) and a [Powered By](/powered-by) page, and the project follows the [ASF process for reporting misuse](https://www.apache.org/foundation/marks/reporting). The former domain described in TB20 was identified during this assessment and is being brought to the PPMC for review. |
 
 ## Other items to watch before graduation
