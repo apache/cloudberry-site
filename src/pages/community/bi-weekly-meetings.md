@@ -29,6 +29,8 @@ All recordings are available in the [YouTube playlist](https://www.youtube.com/p
 
 | Date       | Minutes | Recording |
 |------------|---------|-----------|
+| 2026-11-27 | [Minutes](https://docs.google.com/document/d/14NLYVvApvijsQDt7uCKblVPKhayJSxb6na9dMAp5NAM/edit?tab=t.b5rtigmkxd1x) | [Watch](https://www.youtube.com/watch?v=WCdQ5ZLsJ8Y) |
+| 2026-11-13 | [Minutes](https://docs.google.com/document/d/14NLYVvApvijsQDt7uCKblVPKhayJSxb6na9dMAp5NAM/edit?tab=t.g0xi0kisph6l) | [Watch](https://www.youtube.com/watch?v=5pjN2j2bEzo) |
 | 2026-10-30 | [Minutes](https://docs.google.com/document/d/14NLYVvApvijsQDt7uCKblVPKhayJSxb6na9dMAp5NAM/edit?tab=t.25lk3ok4qgpa) | [Watch](https://www.youtube.com/watch?v=TBQRuX2F4qo) |
 | 2026-10-16 | [Minutes](https://docs.google.com/document/d/14NLYVvApvijsQDt7uCKblVPKhayJSxb6na9dMAp5NAM/edit?tab=t.etu8zx6ogl8q) | [Watch](https://www.youtube.com/watch?v=HzFhJEQPixU) |
 | 2026-09-18 | [Minutes](https://docs.google.com/document/d/14NLYVvApvijsQDt7uCKblVPKhayJSxb6na9dMAp5NAM/edit?tab=t.yyhxzugbnive) | [Watch](https://www.youtube.com/watch?v=Y8q3OijwEGo) |
