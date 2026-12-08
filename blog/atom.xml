@@ -2,11 +2,52 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://cloudberry.apache.org/blog</id>
     <title>Apache Cloudberry (Incubating) is one advanced and mature open-source MPP (Massively Parallel Processing) databases available.</title>
-    <updated>2026-12-03T00:00:00.000Z</updated>
+    <updated>2026-12-08T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://cloudberry.apache.org/blog"/>
     <subtitle>Apache Cloudberry (Incubating) Blog</subtitle>
     <icon>https://cloudberry.apache.org/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Introducing Command Center for Apache Cloudberry]]></title>
+        <id>https://cloudberry.apache.org/blog/introducing-apache-cloudberry-command-center</id>
+        <link href="https://cloudberry.apache.org/blog/introducing-apache-cloudberry-command-center"/>
+        <updated>2026-12-08T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Command Center, a monitoring tool for Apache Cloudberry donated by the Yandex Cloud team, is now developed at apache/cloudberry-command-center. Come and join us.]]></summary>
+        <content type="html"><![CDATA[<p><strong>Command Center for Apache Cloudberry (Incubating)</strong> is now part of the Apache Cloudberry project. The codebase was donated by the Yandex Cloud team, and thanks to Leonid Borchuk for coordinating the donation. The code now lives at <a href="https://github.com/apache/cloudberry-command-center" target="_blank" rel="noopener noreferrer" class="">apache/cloudberry-command-center</a>, and development continues there in the open.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-it-is">What it is<a href="https://cloudberry.apache.org/blog/introducing-apache-cloudberry-command-center#what-it-is" class="hash-link" aria-label="Direct link to What it is" title="Direct link to What it is" translate="no">​</a></h2>
+<p>Command Center helps with the daily work of operating and monitoring Apache Cloudberry clusters, and gives users a visual tool to see what is happening in the cluster. With it you can:</p>
+<ul>
+<li class="">See live sessions and queries, including blocked and waiting sessions.</li>
+<li class="">Inspect a query's text, plan and runtime metrics across segments.</li>
+<li class="">Check CPU, memory, disk and spill per host.</li>
+<li class="">Cancel or terminate queries and sessions, and move queries between resource groups.</li>
+<li class="">Use the Web UI, or the gRPC, HTTP and CSV APIs.</li>
+<li class="">Optionally archive query history to files or ClickHouse.</li>
+</ul>
+<p>It works together with the <code>gp_stats_collector</code> extension, which ships with Apache Cloudberry 2.2.0 and collects query telemetry inside the database. A Command Center agent runs on each host, and the coordinator agent aggregates the data for the whole cluster.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-it-got-here">How it got here<a href="https://cloudberry.apache.org/blog/introducing-apache-cloudberry-command-center#how-it-got-here" class="hash-link" aria-label="Direct link to How it got here" title="Direct link to How it got here" translate="no">​</a></h2>
+<p>The donation was discussed on the dev mailing list in May 2026, accepted by a PPMC <a href="https://lists.apache.org/thread/mdb7cpdrvly99lpgccjwdyjs36xzly1g" target="_blank" rel="noopener noreferrer" class="">vote</a> in August, and cleared through the Incubator's <a href="https://incubator.apache.org/ip-clearance/cloudberry-command-center.html" target="_blank" rel="noopener noreferrer" class="">IP clearance</a> in September. In December the repository was imported to the ASF. Since then, we have added Apache license headers, contributor docs and CI, and renamed the project from its old <code>yagpcc</code> name.</p>
+<p>Command Center has not had an Apache release yet. It is an early project, which makes this a good time to help shape it.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="get-involved">Get involved<a href="https://cloudberry.apache.org/blog/introducing-apache-cloudberry-command-center#get-involved" class="hash-link" aria-label="Direct link to Get involved" title="Direct link to Get involved" translate="no">​</a></h2>
+<p>Everyone is welcome to join:</p>
+<ul>
+<li class=""><strong>Try it and report problems.</strong> <a href="https://github.com/apache/cloudberry-command-center/issues/new/choose" target="_blank" rel="noopener noreferrer" class="">Open an issue</a> for anything that breaks.</li>
+<li class=""><strong>Tell us what you need.</strong> Which views, metrics or alerts do you rely on every day? We have opened some <a href="https://github.com/apache/cloudberry-command-center/issues" target="_blank" rel="noopener noreferrer" class="">feature issues</a> to start the discussion; comment on them or open your own.</li>
+<li class=""><strong>Contribute code, docs or design.</strong> The agent is written in Go and the Web UI in React with TypeScript. See <a href="https://github.com/apache/cloudberry-command-center/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="">CONTRIBUTING.md</a> to get started.</li>
+</ul>
+<p>You can reach us through:</p>
+<ul>
+<li class="">Repository: <a href="https://github.com/apache/cloudberry-command-center" target="_blank" rel="noopener noreferrer" class="">https://github.com/apache/cloudberry-command-center</a></li>
+<li class="">Mailing list: <a href="https://lists.apache.org/list.html?dev@cloudberry.apache.org" target="_blank" rel="noopener noreferrer" class="">https://lists.apache.org/list.html?dev@cloudberry.apache.org</a></li>
+<li class="">Discussions: <a href="https://github.com/apache/cloudberry/discussions" target="_blank" rel="noopener noreferrer" class="">https://github.com/apache/cloudberry/discussions</a></li>
+<li class="">Slack: <a href="https://join.slack.com/t/asf-cloudberry/shared_invite/zt-3um34r7hf-Sh~6jG6hVxlQJo1tbhK2sw" target="_blank" rel="noopener noreferrer" class="">https://join.slack.com/t/asf-cloudberry/shared_invite/zt-3um34r7hf-Sh~6jG6hVxlQJo1tbhK2sw</a></li>
+<li class="">Discord: <a href="https://discord.com/invite/GJrz3Fxf6y" target="_blank" rel="noopener noreferrer" class="">https://discord.com/invite/GJrz3Fxf6y</a></li>
+</ul>]]></content>
+        <author>
+            <name>Apache Cloudberry</name>
+        </author>
+        <category label="Announcement" term="Announcement"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Apache Cloudberry Incubation Report - November 2026]]></title>
         <id>https://cloudberry.apache.org/blog/apache-cloudberry-incubation-report-202611</id>
@@ -1281,120 +1322,5 @@ Apache Cloudberry is an effort undergoing incubation at the Apache Software Foun
             <name>Apache Cloudberry</name>
         </author>
         <category label="Announcement" term="Announcement"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Apache Cloudberry 2025 Review: A Year of Progress in the Apache Incubator]]></title>
-        <id>https://cloudberry.apache.org/blog/apache-cloudberry-2025-review</id>
-        <link href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review"/>
-        <updated>2025-12-24T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[A year of milestones: First Apache release, growing community, and technical breakthroughs.]]></summary>
-        <content type="html"><![CDATA[<p>2025 has been a defining year for Apache Cloudberry (Incubating).
-Over the past twelve months, the project and its community have made steady and meaningful progress across releases, governance, infrastructure, and ecosystem growth.</p>
-<p>This post looks back at the key milestones of Apache Cloudberry in 2025 and reflects on how the project has evolved since entering the Apache Incubator.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="from-proposal-to-incubation">From Proposal to Incubation<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#from-proposal-to-incubation" class="hash-link" aria-label="Direct link to From Proposal to Incubation" title="Direct link to From Proposal to Incubation" translate="no">​</a></h2>
-<p>Apache Cloudberry officially entered the Apache Incubator in October 2024.
-Following the successful vote, the project completed the migration of its source code repositories and infrastructure to the Apache Software Foundation in November 2024.</p>
-<p>This initial phase focused on establishing a solid foundation under the ASF:</p>
-<ul>
-<li class="">Migrating repositories and CI infrastructure</li>
-<li class="">Completing project renaming and branding updates</li>
-<li class="">Aligning documentation and workflows with ASF policies</li>
-<li class="">Starting systematic code cleanup and compliance work</li>
-<li class="">Gathering broad community feedback and discussing the roadmap in depth</li>
-</ul>
-<p>These efforts set the stage for sustained development and growth throughout 2025.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="first-apache-release-cloudberry-200-incubating">First Apache Release: Cloudberry 2.0.0 (Incubating)<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#first-apache-release-cloudberry-200-incubating" class="hash-link" aria-label="Direct link to First Apache Release: Cloudberry 2.0.0 (Incubating)" title="Direct link to First Apache Release: Cloudberry 2.0.0 (Incubating)" translate="no">​</a></h2>
-<p>One of the most important milestones in 2025 was the release of Apache Cloudberry (Incubating) 2.0.0 in August 2025 — the project's first official Apache release.</p>
-<p>Leading up to this release, the community completed several major efforts:</p>
-<ul>
-<li class="">Cherry-picking and consolidating large portions of the archived Greenplum open-source codebase</li>
-<li class="">Completing ASF license and compliance requirements (LICENSE, NOTICE, RAT audits)</li>
-<li class="">Cleaning up legacy files and restructuring the repository</li>
-<li class="">Building a new, Apache-compliant CI/CD workflow</li>
-<li class="">Running multiple release candidate (RC) rounds and addressing review feedback from the Incubator community</li>
-</ul>
-<p>A major highlight of this release cycle was the introduction of the PAX (Partition Attributes Across) storage engine, a row-column hybrid format that optimizes performance for mixed workloads—a significant innovation contributed back to the core.</p>
-<p>The 2.0.0 release marked a major transition from incubation setup to regular, disciplined Apache-style releases.</p>
-<p>For more details, see the <a class="" href="https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.0.0">release announcement</a> and <a class="" href="https://cloudberry.apache.org/blog/whats-new-in-apache-cloudberry-2.0.0">What's New in Apache Cloudberry 2.0.0</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="community-growth">Community Growth<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#community-growth" class="hash-link" aria-label="Direct link to Community Growth" title="Direct link to Community Growth" translate="no">​</a></h2>
-<p>Community is the heartbeat of any Apache project, and 2025 saw the Cloudberry family grow stronger and more diverse.</p>
-<p>During the year, the Cloudberry Podling Project Management Committee (PPMC) was proud to welcome four new committers:</p>
-<ul>
-<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-xiongtong-as-a-new-apache-cloudberry-committer">Xiong Tong</a></li>
-<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-wenchaozhang-as-a-new-apache-cloudberry-committer">Wenchao Zhang</a></li>
-<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-xungong-as-a-new-apache-cloudberry-committer">Xun Gong</a></li>
-<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-leonid-borchuk-as-a-new-apache-cloudberry-committer">Leonid Borchuk</a></li>
-</ul>
-<p>Mailing list discussions, GitHub issues, and design conversations continued to be kept active, covering topics such as kernel upgrades, performance improvements, extensions, and ecosystem integration.</p>
-<p>The project has also emphasized transparent governance, clear contribution guidelines, and mentoring new contributors as part of its incubation journey.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="community-activities-and-events">Community Activities and Events<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#community-activities-and-events" class="hash-link" aria-label="Direct link to Community Activities and Events" title="Direct link to Community Activities and Events" translate="no">​</a></h2>
-<p>Apache Cloudberry community members were active across a wide range of global and regional events in 2025, including:</p>
-<ul>
-<li class="">PostgresConf Global 2025</li>
-<li class="">Flink Forward Asia 2025</li>
-<li class="">Community Over Code Asia 2025</li>
-<li class="">PostgreSQL and data community meetups in Asia, Europe, and North America</li>
-</ul>
-<p>In addition to conference talks, the community members organized and participated in Apache Cloudberry Meetups in multiple cities, providing opportunities to share technical updates, discuss roadmap items, and introduce the Apache way to new users and contributors.</p>
-<p>These activities helped increase the project's visibility and attracted new participants from the broader PostgreSQL and data ecosystem.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="postgresql-kernel-upgrade-pg-14--pg-16">PostgreSQL Kernel Upgrade: PG 14 → PG 16<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#postgresql-kernel-upgrade-pg-14--pg-16" class="hash-link" aria-label="Direct link to PostgreSQL Kernel Upgrade: PG 14 → PG 16" title="Direct link to PostgreSQL Kernel Upgrade: PG 14 → PG 16" translate="no">​</a></h2>
-<p>In 2025, the project also initiated the PostgreSQL kernel upgrade, moving Apache Cloudberry from PostgreSQL 14.x toward PostgreSQL 16.x.</p>
-<p>This effort represents a significant technical investment and includes:</p>
-<ul>
-<li class="">Merging the new PostgreSQL kernel into Cloudberry work branches</li>
-<li class="">Resolving conflicts introduced by Cloudberry's MPP architecture</li>
-<li class="">Incrementally restoring build, initialization, and test coverage</li>
-<li class="">Validating parallel execution and regression test suites</li>
-</ul>
-<p>The kernel upgrade work remains ongoing, but important milestones — including successful cluster startup — were achieved during the year. This challenging effort is expected to be completed in early 2026.</p>
-<p>If you're interested in contributing to this effort, check out the <a href="https://lists.apache.org/list.html?dev@cloudberry.apache.org" target="_blank" rel="noopener noreferrer" class="">kernel upgrade discussion on the mailing list</a> and the <a href="https://github.com/orgs/apache/projects/497" target="_blank" rel="noopener noreferrer" class="">GitHub Project board</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecosystem-and-integrations">Ecosystem and Integrations<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#ecosystem-and-integrations" class="hash-link" aria-label="Direct link to Ecosystem and Integrations" title="Direct link to Ecosystem and Integrations" translate="no">​</a></h2>
-<p>The Apache Cloudberry ecosystem expanded significantly in 2025, driven by a "Upstream first" philosophy.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="native-integrations">Native Integrations<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#native-integrations" class="hash-link" aria-label="Direct link to Native Integrations" title="Direct link to Native Integrations" translate="no">​</a></h3>
-<p>Several widely used tools now provide native support for Cloudberry, including:</p>
-<ul>
-<li class=""><a href="https://dbeaver.io/" target="_blank" rel="noopener noreferrer" class="">DBeaver</a>: For seamless database management and SQL development.</li>
-<li class=""><a href="https://github.com/wal-g/wal-g" target="_blank" rel="noopener noreferrer" class="">WAL-G</a>: Enabling robust disaster recovery and continuous archiving.</li>
-<li class=""><a href="https://seatunnel.apache.org/docs/2.3.12/connector-v2/source/Cloudberry" target="_blank" rel="noopener noreferrer" class="">Apache SeaTunnel</a>: Facilitating high-performance data integration.</li>
-<li class=""><a href="https://github.com/apache/flink-connector-jdbc" target="_blank" rel="noopener noreferrer" class="">Flink JDBC Connector</a> (v3.3.0+): Supporting real-time streaming data ingestion.</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="community-maintained-extensions">Community-Maintained Extensions<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#community-maintained-extensions" class="hash-link" aria-label="Direct link to Community-Maintained Extensions" title="Direct link to Community-Maintained Extensions" translate="no">​</a></h3>
-<p>The community also maintains a set of adapted extensions for Cloudberry:</p>
-<ul>
-<li class=""><a href="https://github.com/cloudberry-contrib/postgis" target="_blank" rel="noopener noreferrer" class="">PostGIS for Cloudberry</a>: Upgraded to PostGIS 3.3.2, unlocking advanced geospatial analytics capabilities.</li>
-<li class=""><a href="https://github.com/cloudberry-contrib/kafka_fdw" target="_blank" rel="noopener noreferrer" class="">kafka_fdw for Cloudberry</a>: Enabling efficient real-time data processing from Kafka.</li>
-<li class=""><a href="https://github.com/cloudberry-contrib/cbcopy" target="_blank" rel="noopener noreferrer" class="">cbcopy</a>: Supporting migration from Greenplum to Cloudberry.</li>
-<li class=""><a href="https://github.com/cloudberry-contrib/paradedb" target="_blank" rel="noopener noreferrer" class="">ParadeDB for Cloudberry</a>: Enabling search and analytics workloads on Cloudberry.</li>
-<li class=""><a href="https://github.com/cloudberry-contrib/pgvector" target="_blank" rel="noopener noreferrer" class="">pgvector for Cloudberry</a>: Upgraded to version 0.8, enabling similarity search capabilities.</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cross-project-collaboration">Cross-Project Collaboration<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#cross-project-collaboration" class="hash-link" aria-label="Direct link to Cross-Project Collaboration" title="Direct link to Cross-Project Collaboration" translate="no">​</a></h3>
-<p>Work is actively underway to add native Apache Cloudberry support to Apache MADlib, strengthening Cloudberry's position in advanced analytics and machine learning workloads. This collaboration highlights the strength of the Apache ecosystem, where projects work together to deliver integrated solutions.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="repository-consolidation">Repository Consolidation<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#repository-consolidation" class="hash-link" aria-label="Direct link to Repository Consolidation" title="Direct link to Repository Consolidation" translate="no">​</a></h2>
-<p>To streamline the developer experience, the community consolidated several sub-repositories: <code>cloudberry-gpbackup</code> was renamed to <code>cloudberry-backup</code>, and the <a href="https://github.com/apache/cloudberry-gpbackup-s3-plugin" target="_blank" rel="noopener noreferrer" class="">S3 plugin</a> was merged into the main backup repository.</p>
-<p>Furthermore, <code>apache/cloudberry-devops-release</code> and <code>apache/cloudberry-bootcamp</code> were integrated into the main Cloudberry repository under the <a href="https://github.com/apache/cloudberry/tree/main/devops" target="_blank" rel="noopener noreferrer" class=""><code>devops/</code></a> and <a href="https://github.com/apache/cloudberry/tree/main/devops/sandbox" target="_blank" rel="noopener noreferrer" class=""><code>devops/sandbox</code></a> directories, respectively.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="looking-ahead">Looking Ahead<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#looking-ahead" class="hash-link" aria-label="Direct link to Looking Ahead" title="Direct link to Looking Ahead" translate="no">​</a></h2>
-<p>As 2025 comes to a close, Apache Cloudberry stands on a much stronger foundation than it did a year ago:</p>
-<ul>
-<li class="">A completed first Apache release</li>
-<li class="">A growing and more diverse contributor community</li>
-<li class="">Active participation in global open-source events</li>
-<li class="">Ongoing kernel modernization</li>
-<li class="">An expanding ecosystem of integrations</li>
-</ul>
-<p>The project will continue focusing on community growth, regular Apache releases, technical stability, and progress toward graduation from the Apache Incubator.</p>
-<p>We would like to thank all contributors, mentors, and community members who helped make 2025 a productive and rewarding year for Apache Cloudberry.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="stay-connected">Stay Connected<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2025-review#stay-connected" class="hash-link" aria-label="Direct link to Stay Connected" title="Direct link to Stay Connected" translate="no">​</a></h2>
-<p>Apache Cloudberry follows the principle of open and transparent governance. You can follow our <a href="https://whimsy.apache.org/board/minutes/Cloudberry.html" target="_blank" rel="noopener noreferrer" class="">quarterly incubation reports</a> to stay updated on key community events and project progress.</p>
-<p>Get involved with the community:</p>
-<ul>
-<li class=""><strong>GitHub</strong>: <a href="https://github.com/apache/cloudberry" target="_blank" rel="noopener noreferrer" class="">github.com/apache/cloudberry</a></li>
-<li class=""><strong>Slack</strong>: <a href="https://join.slack.com/t/asf-cloudberry/shared_invite/zt-3um34r7hf-Sh~6jG6hVxlQJo1tbhK2sw" target="_blank" rel="noopener noreferrer" class="">Join our Slack workspace</a></li>
-<li class=""><strong>Mailing Lists</strong>: <a href="https://lists.apache.org/list.html?dev@cloudberry.apache.org" target="_blank" rel="noopener noreferrer" class="">lists.apache.org/list.html?dev@cloudberry.apache.org</a></li>
-<li class=""><strong>Website</strong>: <a href="https://cloudberry.apache.org/" target="_blank" rel="noopener noreferrer" class="">cloudberry.apache.org</a></li>
-</ul>]]></content>
-        <author>
-            <name>Apache Cloudberry</name>
-        </author>
-        <category label="Incubation" term="Incubation"/>
     </entry>
 </feed>
