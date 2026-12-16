@@ -2,11 +2,167 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://cloudberry.apache.org/blog</id>
     <title>Apache Cloudberry (Incubating) is one advanced and mature open-source MPP (Massively Parallel Processing) databases available.</title>
-    <updated>2026-12-08T00:00:00.000Z</updated>
+    <updated>2026-12-16T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://cloudberry.apache.org/blog"/>
     <subtitle>Apache Cloudberry (Incubating) Blog</subtitle>
     <icon>https://cloudberry.apache.org/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Apache Cloudberry 2026 Review: A Modern Kernel, Two Releases, and the Road to Graduation]]></title>
+        <id>https://cloudberry.apache.org/blog/apache-cloudberry-2026-review</id>
+        <link href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review"/>
+        <updated>2026-12-16T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Looking back at Apache Cloudberry in 2026: the PostgreSQL 16 kernel, releases 2.1.0 and 2.2.0, seven new committers, a growing ecosystem, and the start of the graduation discussion.]]></summary>
+        <content type="html"><![CDATA[<p>2026 was the year Apache Cloudberry (Incubating) went from building its foundation to running at full pace.</p>
+<p>The community shipped two Apache releases, merged the PostgreSQL 16 kernel into the <code>main</code> branch, welcomed seven new committers and one new PPMC member, accepted the donation of a new satellite project, and, by the end of the year, began the discussion about graduating from the Apache Incubator.</p>
+<p>This post looks back at the year across the project, the community, and the ecosystem, and at what comes next.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="2026-at-a-glance">2026 at a Glance<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#2026-at-a-glance" class="hash-link" aria-label="Direct link to 2026 at a Glance" title="Direct link to 2026 at a Glance" translate="no">​</a></h2>
+<table><thead><tr><th>Milestones</th><th>Description</th></tr></thead><tbody><tr><td>Apache releases</td><td>2 (<a class="" href="https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.1.0">2.1.0</a> in April, <a class="" href="https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.2.0">2.2.0</a> in November)</td></tr><tr><td>PostgreSQL kernel</td><td><code>main</code> moved from 14.4 to <strong>16.9</strong>; the 2.x stable branch moved from 14.4 to <strong>14.15</strong></td></tr><tr><td>New committers</td><td>7</td></tr><tr><td>New PPMC members</td><td>1</td></tr><tr><td>Public bi-weekly meetings</td><td>20, starting January 30</td></tr><tr><td>New satellite project</td><td><a class="" href="https://cloudberry.apache.org/blog/introducing-apache-cloudberry-command-center">Command Center</a>, donated by the Yandex Cloud team</td></tr><tr><td>Incubation maturity</td><td>From "Community building" to <strong>"Nearing graduation"</strong></td></tr></tbody></table>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="releases-two-apache-releases-four-components">Releases: Two Apache Releases, Four Components<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#releases-two-apache-releases-four-components" class="hash-link" aria-label="Direct link to Releases: Two Apache Releases, Four Components" title="Direct link to Releases: Two Apache Releases, Four Components" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="apache-cloudberry-210-april">Apache Cloudberry 2.1.0 (April)<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#apache-cloudberry-210-april" class="hash-link" aria-label="Direct link to Apache Cloudberry 2.1.0 (April)" title="Direct link to Apache Cloudberry 2.1.0 (April)" translate="no">​</a></h3>
+<p><a class="" href="https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.1.0">Apache Cloudberry 2.1.0</a> was released on April 14, the project's second Apache release. It was also the first Apache release for two important components, <code>cloudberry-pxf</code> and <code>cloudberry-backup</code>, and the first time the community provided convenience RPM and DEB packages.</p>
+<p>Highlights included the experimental UDP2 interconnect protocol, an MCP server for connecting Cloudberry to LLM-based tools, LZ4 compression for PAX, fast <code>ANALYZE</code> for append-optimized tables, ORCA improvements such as CTE pruning, and the completed move from <code>greenplum_path.sh</code> to <code>cloudberry-env.sh</code>. Thanks to Dianjin Wang for serving as release manager.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="apache-cloudberry-220-november">Apache Cloudberry 2.2.0 (November)<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#apache-cloudberry-220-november" class="hash-link" aria-label="Direct link to Apache Cloudberry 2.2.0 (November)" title="Direct link to Apache Cloudberry 2.2.0 (November)" translate="no">​</a></h3>
+<p><a class="" href="https://cloudberry.apache.org/blog/announce-apache-cloudberry-2.2.0">Apache Cloudberry 2.2.0</a> followed on November 6 with more than 1,400 commits since 2.1.0. It was the widest release so far, with coordinated releases of the core database, PXF, Backup, and, for the first time, <code>cloudberry-go-libs</code>. Thanks to Leonid Borchuk for serving as release manager.</p>
+<p>2.2.0 brought:</p>
+<ul>
+<li class=""><strong>Tracking upstream PostgreSQL:</strong> the 2.x kernel moved from PostgreSQL 14.4 to 14.10, one minor release at a time, with 41 CVE fixes that 2.1.0 does not have.</li>
+<li class=""><strong>Six new extensions:</strong> <code>diskquota</code>, <code>gp_stats_collector</code>, <code>gp_relsizes_stats</code>, <code>reject_partition_fullscan</code>, <code>try_convert</code>, and <code>yezzey</code>.</li>
+<li class=""><strong>Query processing and observability:</strong> intra-segment parallel table scan in ORCA, parallel Hash Full Join and Right Join, AQUMV for multi-table joins, and new interconnect statistics views.</li>
+<li class=""><strong>Platforms and packaging:</strong> Rocky Linux 8, 9, and 10 and Ubuntu 22.04 and 24.04, all tested in CI; automated DEB and RPM builds for x86_64 and ARM64; and relocatable RPMs that let several major versions live side by side.</li>
+<li class=""><strong>Ecosystem components:</strong> <code>pxf_stat_activity</code> and Java 17 support in PXF; <code>gpbackman</code> and <code>gpbackup_exporter</code> in Backup.</li>
+</ul>
+<p>The 2.2.0 cycle needed three release candidates: RC1 and RC2 were cancelled to fix license compliance issues found during review, and RC3 passed both the PPMC and IPMC votes. This is the Apache release process working as intended, and the lessons learned are now captured in the release runbook for future release managers.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-kernel-postgresql-16-lands-on-main">The Kernel: PostgreSQL 16 Lands on <code>main</code><a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#the-kernel-postgresql-16-lands-on-main" class="hash-link" aria-label="Direct link to the-kernel-postgresql-16-lands-on-main" title="Direct link to the-kernel-postgresql-16-lands-on-main" translate="no">​</a></h2>
+<p>The largest engineering effort of the year was the PostgreSQL kernel upgrade:</p>
+<ul>
+<li class=""><strong><code>main</code> moved to PostgreSQL 16.9 (June).</strong> Started in 2025, the upgrade absorbed more than 5,730 upstream commits from PostgreSQL 15 and 16, and was the first major kernel upgrade driven by a broad group of community contributors since the project joined the Incubator. See the <a class="" href="https://cloudberry.apache.org/blog/postgresql16-for-apache-cloudberry-202606">announcement</a> for what it brings.</li>
+<li class=""><strong>The 2.x stable branch tracks PostgreSQL 14 minor releases.</strong> Instead of waiting for the next major upgrade, the 2.x line moves one minor release at a time and cherry-picks security fixes as they are published. It is now at PostgreSQL 14.15. Special thanks to PPMC member <a href="https://github.com/reshke" target="_blank" rel="noopener noreferrer" class="">@reshke</a> for the sustained effort behind this work.</li>
+<li class=""><strong>Next releases.</strong> The community has started planning <strong>Apache Cloudberry 3.0</strong>, the first release based on the PostgreSQL 16 kernel, and has also started the discussion of <strong>Apache Cloudberry 2.3</strong> on the stable line.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="beyond-the-kernel-whats-cooking-on-main">Beyond the Kernel: What's Cooking on <code>main</code><a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#beyond-the-kernel-whats-cooking-on-main" class="hash-link" aria-label="Direct link to beyond-the-kernel-whats-cooking-on-main" title="Direct link to beyond-the-kernel-whats-cooking-on-main" translate="no">​</a></h2>
+<p>Work on the <code>main</code> branch, which will become 3.0, moved forward in many areas:</p>
+<ul>
+<li class=""><strong>Lakehouse:</strong> an Iceberg MVP for <code>datalake_fdw</code>, with Parquet read and write through Arrow and S3 storage I/O merged.</li>
+<li class=""><strong>Optimizer and executor:</strong> ORCA parallel append, in-place <code>UPDATE</code> plans for append-optimized tables, and a long list of planner and executor correctness fixes.</li>
+<li class=""><strong>Observability:</strong> <code>pg_query_state</code> support in <code>gp_stats_collector</code>, and work on detailed VACUUM statistics.</li>
+<li class=""><strong>AI:</strong> vector, full-text, and hybrid search tools in the Cloudberry MCP server.</li>
+<li class=""><strong>Quality:</strong> <a href="https://github.com/sqlancer/sqlancer" target="_blank" rel="noopener noreferrer" class="">SQLancer</a> now supports Cloudberry and has already found several long-standing bugs.</li>
+<li class=""><strong>Build system:</strong> Meson build support is ready for review, alongside the existing autoconf build.</li>
+<li class=""><strong>A leaner core:</strong> <code>pxf_fdw</code> moved to <code>cloudberry-pxf</code>, and legacy code such as <code>gpmapreduce</code> and <code>gppc</code> was removed from the core.</li>
+</ul>
+<p>New proposals discussed on the dev mailing list and GitHub Discussions also included logical replication between clusters, runtime filters, bundling pgvector, and vectorized execution as an extension.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="community-more-people-shared-responsibility">Community: More People, Shared Responsibility<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#community-more-people-shared-responsibility" class="hash-link" aria-label="Direct link to Community: More People, Shared Responsibility" title="Direct link to Community: More People, Shared Responsibility" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-committers-and-ppmc-members">New committers and PPMC members<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#new-committers-and-ppmc-members" class="hash-link" aria-label="Direct link to New committers and PPMC members" title="Direct link to New committers and PPMC members" translate="no">​</a></h3>
+<p>In 2026, the PPMC welcomed seven new committers:</p>
+<ul>
+<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-rose-duan-as-a-new-apache-cloudberry-committer">Rose Duan</a></li>
+<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-xiaoyuliu-as-a-new-apache-cloudberry-committer">Xiaoyu Liu</a></li>
+<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-nikolayantonov-as-a-new-apache-cloudberry-committer">Nikolay Antonov</a></li>
+<li class="">Robert Mu</li>
+<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-anton-kurochkin-as-a-new-apache-cloudberry-committer">Anton Kurochkin</a></li>
+<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-liushengsong-as-a-new-apache-cloudberry-committer">Liu Shengsong</a></li>
+<li class=""><a class="" href="https://cloudberry.apache.org/blog/welcoming-alena-rybakina-as-a-new-apache-cloudberry-committer">Alena Rybakina</a></li>
+</ul>
+<p>In April, <a class="" href="https://cloudberry.apache.org/blog/welcoming-leonid-borchuk-as-a-new-apache-cloudberry-ppmc-member">Leonid Borchuk was elected to the PPMC</a> for his work on incubation reports, community meetings, code review, and project direction.</p>
+<p>The new committers come from different organizations and countries and work on different parts of the project: the kernel, the optimizer, PXF, Backup, Go tooling, and ecosystem integrations. This diversity is exactly what a healthy Apache community needs.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="contributors">Contributors<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#contributors" class="hash-link" aria-label="Direct link to Contributors" title="Direct link to Contributors" translate="no">​</a></h3>
+<p>To make contributing easier, active contributors were added as repository collaborators so their pull requests run CI without waiting for approval, and GitHub auto-merge was enabled for several repositories.</p>
+<p>We hope to see more contributors grow into committers and PPMC members in the coming year. Code, reviews, documentation, testing, release work, and community outreach all count. If you are interested, the <a class="" href="https://cloudberry.apache.org/contribute">contribution guide</a> is a good place to start.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="open-communication">Open communication<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#open-communication" class="hash-link" aria-label="Direct link to Open communication" title="Direct link to Open communication" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Bi-weekly community meetings.</strong> Started on January 30, the public <a class="" href="https://cloudberry.apache.org/community/bi-weekly-meetings">bi-weekly meetings</a> became a regular place to coordinate releases, kernel work, testing, ecosystem projects, and governance. The community held 20 meetings in 2026, with minutes and recordings published for everyone.</li>
+<li class=""><strong>New real-time channels.</strong> After the previous Slack workspace became unavailable, the community set up a <a class="" href="https://cloudberry.apache.org/blog/moving-forward-new-slack-workspace-and-discord-server">new Slack workspace and a Discord server</a>. The mailing lists remain the primary channel, and all votes took place on public mailing lists.</li>
+<li class=""><strong>Responsible AI use.</strong> The community discussed guidelines for using AI tools responsibly, including AI-assisted code review, while following ASF copyright and attribution expectations and keeping code ownership clear.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="events-meeting-users-around-the-world">Events: Meeting Users Around the World<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#events-meeting-users-around-the-world" class="hash-link" aria-label="Direct link to Events: Meeting Users Around the World" title="Direct link to Events: Meeting Users Around the World" translate="no">​</a></h2>
+<p>Cloudberry community members shared the project at events in Asia and Europe throughout the year:</p>
+<ul>
+<li class=""><strong>Apache Cloudberry Meetup, Shenzhen</strong> (January), with 30+ attendees.</li>
+<li class=""><strong>Apache Cloudberry Meetup, Moscow</strong>, with public recordings and an article on Habr that brought new user feedback.</li>
+<li class=""><strong>PGConf.dev 2026</strong>, with two community members as speakers.</li>
+<li class=""><strong><a class="" href="https://cloudberry.apache.org/blog/apache-cloudberry-at-community-over-code-asia-2026">Community Over Code Asia 2026</a></strong> (Beijing, August 7–9): seven Cloudberry sessions, a booth, and an in-person community gathering on incubation, graduation, and community development.</li>
+<li class=""><strong>Saint Highload 2026</strong>, with a session on PAX by Leonid Borchuk.</li>
+<li class=""><strong>SmartData 2026</strong> (Moscow, September 23): a Cloudberry booth with a live demo of the upcoming 3.0.</li>
+<li class=""><strong>PGConf.Asia 2026</strong> (November 17–18): a Cloudberry talk by Max Yang.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecosystem-growing-around-the-database">Ecosystem: Growing Around the Database<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#ecosystem-growing-around-the-database" class="hash-link" aria-label="Direct link to Ecosystem: Growing Around the Database" title="Direct link to Ecosystem: Growing Around the Database" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-new-satellite-project-command-center">A new satellite project: Command Center<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#a-new-satellite-project-command-center" class="hash-link" aria-label="Direct link to A new satellite project: Command Center" title="Direct link to A new satellite project: Command Center" translate="no">​</a></h3>
+<p>In May, the Yandex Cloud team proposed donating Command Center, a monitoring tool for Cloudberry clusters. The PPMC accepted the donation in August, IP clearance completed in September, and in December the code was imported to <a href="https://github.com/apache/cloudberry-command-center" target="_blank" rel="noopener noreferrer" class="">apache/cloudberry-command-center</a>. Command Center works with the <code>gp_stats_collector</code> extension shipped in 2.2.0 to show live sessions, query plans and metrics, and per-host resource usage. See <a class="" href="https://cloudberry.apache.org/blog/introducing-apache-cloudberry-command-center">Introducing Command Center for Apache Cloudberry</a> to get involved.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="apache-cloudberry-satellite-projects">Apache Cloudberry satellite projects<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#apache-cloudberry-satellite-projects" class="hash-link" aria-label="Direct link to Apache Cloudberry satellite projects" title="Direct link to Apache Cloudberry satellite projects" translate="no">​</a></h3>
+<ul>
+<li class=""><strong><code>cloudberry-pxf</code>:</strong> first Apache release with 2.1.0; Java 17 and 21 support, <code>pxf_stat_activity</code>, Testcontainers-based tests for ClickHouse, Oracle, MS SQL Server, and S3, and the start of PXF 3.0 with Spring Boot 3.5 and Tomcat 10. In November, the new <code>pxf-iceberg</code> plugin was merged, giving PXF users a PXF-native way to read and write Apache Iceberg tables, with Hive Metastore and REST catalogs, filter pushdown, and partitioned tables. It complements the FDW-based Iceberg work in <code>datalake_fdw</code>.</li>
+<li class=""><strong><code>cloudberry-backup</code>:</strong> first Apache release with 2.1.0; migration to GitHub Actions, Go 1.25, <code>gpbackman</code> for managing backups, and <code>gpbackup_exporter</code> for Prometheus monitoring.</li>
+<li class=""><strong><code>cloudberry-go-libs</code>:</strong> completed ASF compliance work and shipped its first release with 2.2.0, giving downstream tools such as WAL-G a versioned dependency.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="third-party-tools-and-integrations">Third-party tools and integrations<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#third-party-tools-and-integrations" class="hash-link" aria-label="Direct link to Third-party tools and integrations" title="Direct link to Third-party tools and integrations" translate="no">​</a></h3>
+<p>Following the upstream-first approach, more tools now work with Cloudberry out of the box:</p>
+<ul>
+<li class=""><strong><a href="https://github.com/wal-g/wal-g" target="_blank" rel="noopener noreferrer" class="">WAL-G</a></strong> added PAX incremental backups and released 3.0.9.</li>
+<li class=""><strong><a href="https://github.com/yandex/odyssey" target="_blank" rel="noopener noreferrer" class="">Odyssey</a></strong> 1.5.1 was released, with Cloudberry support documented on the website.</li>
+<li class=""><strong><a href="https://github.com/sqlancer/sqlancer" target="_blank" rel="noopener noreferrer" class="">SQLancer</a></strong> added Cloudberry support for automated bug finding.</li>
+<li class=""><strong>CloudDM, BladePipe, LibreDB Studio, and Tabularis</strong> added Cloudberry support.</li>
+<li class="">Community members developed <strong>Kubernetes operators</strong> for Cloudberry.</li>
+<li class="">Collaboration with <strong><a href="https://madlib.apache.org/" target="_blank" rel="noopener noreferrer" class="">Apache MADlib</a></strong> on native Cloudberry support continued.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ci-packaging-and-developer-experience">CI, Packaging, and Developer Experience<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#ci-packaging-and-developer-experience" class="hash-link" aria-label="Direct link to CI, Packaging, and Developer Experience" title="Direct link to CI, Packaging, and Developer Experience" translate="no">​</a></h2>
+<p>A lot of important work happened behind the scenes:</p>
+<ul>
+<li class=""><strong>Broader test coverage.</strong> Testing was one of the biggest investments of the year. Many test suites that existed in the source tree but never ran in CI now run on every pull request, adding more coverage across SQL regression tests, TAP tests, unit tests, gpMgmt Behave tests (on single-host and multi-host clusters), SQLancer fuzz testing, and assert-enabled debug builds.</li>
+<li class=""><strong>More platforms.</strong> CI was consolidated from per-OS workflows into matrix-based Rocky Linux and Ubuntu workflows, now covering Rocky Linux 8, 9, and 10 and Ubuntu 22.04, 24.04, and 26.04 LTS.</li>
+<li class=""><strong>Packaging.</strong> A source-release-based workflow builds convenience packages for the core, PXF, and Backup.</li>
+<li class=""><strong>Code cleanup.</strong> Legacy and unused code is being removed step by step, such as <code>gpmapreduce</code> and <code>gppc</code>, to keep the codebase easier to maintain.</li>
+<li class=""><strong>Build.</strong> Better macOS build portability.</li>
+<li class="">The Go toolchain moved to 1.25 across the development images and Go-based repositories.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="website-and-documentation">Website and Documentation<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#website-and-documentation" class="hash-link" aria-label="Direct link to Website and Documentation" title="Direct link to Website and Documentation" translate="no">​</a></h2>
+<p>The website kept improving for users and contributors:</p>
+<ul>
+<li class=""><a class="" href="https://cloudberry.apache.org/pxf/">PXF documentation</a> now lives on the Cloudberry website.</li>
+<li class="">New pages: <a class="" href="https://cloudberry.apache.org/powered-by">Powered by</a>, project history, What's New in Apache Cloudberry, backward-incompatible changes from Greenplum 6.x, the extension modules reference, the upgrade guide within 2.x, and the bi-weekly meetings page.</li>
+<li class="">New tools: the <a class="" href="https://cloudberry.apache.org/sizing/">sizing calculator</a> and the <a class="" href="https://cloudberry.apache.org/core-internals/">Cloudberry Core Internals handbook</a> for developers who want to understand the database internals.</li>
+<li class="">AI-friendly docs: an Ask AI documentation assistant, "Open in ChatGPT / Claude" options, and <code>llms.txt</code> for AI assistants.</li>
+<li class="">The site was upgraded to Docusaurus 3.10.2 and Node 24.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="on-the-road-to-graduation">On the Road to Graduation<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#on-the-road-to-graduation" class="hash-link" aria-label="Direct link to On the Road to Graduation" title="Direct link to On the Road to Graduation" translate="no">​</a></h2>
+<p>In the August incubation report, the project marked itself as <strong>"Nearing graduation"</strong> for the first time. With 2.2.0 released, the community agreed to start the graduation discussion on the <code>dev@cloudberry</code> and <code>general@incubator</code> mailing lists. To track the progress in the open, the community keeps a <a class="" href="https://cloudberry.apache.org/community/graduation-checklist">Graduation Checklist</a>.</p>
+<p>Looking at where the project stands today:</p>
+<ul>
+<li class="">three Apache releases since entering the Incubator, with a release process that is documented and repeatable;</li>
+<li class="">eleven committers and one PPMC member added since entering the Incubator, from several organizations;</li>
+<li class="">open decision-making through mailing lists, public votes, and public bi-weekly meetings; and</li>
+<li class="">a growing set of satellite projects and ecosystem integrations.</li>
+</ul>
+<p>There is still work to do, and the community will keep working with our mentors and the Incubator to meet every requirement.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="looking-ahead-to-2027">Looking Ahead to 2027<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#looking-ahead-to-2027" class="hash-link" aria-label="Direct link to Looking Ahead to 2027" title="Direct link to Looking Ahead to 2027" translate="no">​</a></h2>
+<p>Here are some of the things the community plans to work on next:</p>
+<ul>
+<li class=""><strong>Apache Cloudberry 3.0</strong>, the first release on the PostgreSQL 16 kernel, together with the stabilization and performance work around it.</li>
+<li class=""><strong>Apache Cloudberry 2.3 and continued 2.x maintenance</strong>, so users on the stable line keep getting fixes.</li>
+<li class=""><strong>New capabilities</strong>, such as Iceberg support in <code>datalake_fdw</code>, more parallel execution, better observability, and AI-related features.</li>
+<li class=""><strong>Satellite projects:</strong> PXF 3.0 and the first Apache release of Command Center.</li>
+<li class=""><strong>Graduation</strong>, by continuing the discussion with the Incubator and growing a diverse, sustainable community.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thank-you">Thank You<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#thank-you" class="hash-link" aria-label="Direct link to Thank You" title="Direct link to Thank You" translate="no">​</a></h2>
+<p>None of this would have happened without our contributors, committers, PPMC members, mentors, users, event organizers, and everyone who joined a discussion, filed an issue, reviewed a pull request, or gave a talk. Thank you for making 2026 a great year for Apache Cloudberry.</p>
+<p>We look forward to building 2027 together with you.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="stay-connected">Stay Connected<a href="https://cloudberry.apache.org/blog/apache-cloudberry-2026-review#stay-connected" class="hash-link" aria-label="Direct link to Stay Connected" title="Direct link to Stay Connected" translate="no">​</a></h2>
+<p>Apache Cloudberry follows the principle of open and transparent governance. You can follow our <a href="https://whimsy.apache.org/board/minutes/Cloudberry.html" target="_blank" rel="noopener noreferrer" class="">quarterly incubation reports</a> to stay updated on key community events and project progress.</p>
+<p>Get involved with the community:</p>
+<ul>
+<li class=""><strong>GitHub</strong>: <a href="https://github.com/apache/cloudberry" target="_blank" rel="noopener noreferrer" class="">github.com/apache/cloudberry</a></li>
+<li class=""><strong>Bi-weekly meetings</strong>: <a class="" href="https://cloudberry.apache.org/community/bi-weekly-meetings">cloudberry.apache.org/community/bi-weekly-meetings</a></li>
+<li class=""><strong>Slack</strong>: <a href="https://join.slack.com/t/asf-cloudberry/shared_invite/zt-3um34r7hf-Sh~6jG6hVxlQJo1tbhK2sw" target="_blank" rel="noopener noreferrer" class="">Join our Slack workspace</a></li>
+<li class=""><strong>Discord</strong>: <a href="https://discord.gg/GJrz3Fxf6y" target="_blank" rel="noopener noreferrer" class="">Join our Discord server</a></li>
+<li class=""><strong>Mailing Lists</strong>: <a href="https://lists.apache.org/list.html?dev@cloudberry.apache.org" target="_blank" rel="noopener noreferrer" class="">lists.apache.org/list.html?dev@cloudberry.apache.org</a></li>
+<li class=""><strong>Website</strong>: <a href="https://cloudberry.apache.org/" target="_blank" rel="noopener noreferrer" class="">cloudberry.apache.org</a></li>
+</ul>]]></content>
+        <author>
+            <name>Apache Cloudberry</name>
+        </author>
+        <category label="Incubation" term="Incubation"/>
+        <category label="Community" term="Community"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Introducing Command Center for Apache Cloudberry]]></title>
         <id>https://cloudberry.apache.org/blog/introducing-apache-cloudberry-command-center</id>
@@ -1302,25 +1458,5 @@ Apache Cloudberry is an effort undergoing incubation at the Apache Software Foun
             <name>Apache Cloudberry</name>
         </author>
         <category label="Incubation" term="Incubation"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Welcoming Rose Duan as a New Apache Cloudberry Committer]]></title>
-        <id>https://cloudberry.apache.org/blog/welcoming-rose-duan-as-a-new-apache-cloudberry-committer</id>
-        <link href="https://cloudberry.apache.org/blog/welcoming-rose-duan-as-a-new-apache-cloudberry-committer"/>
-        <updated>2026-01-28T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Becoming a committer demonstrates a strong commitment to the community.]]></summary>
-        <content type="html"><![CDATA[<p>The Apache Cloudberry community is excited to announce that Rose Duan (GitHub ID: roseduan) has officially joined the project as a Committer!</p>
-<p>Rose has been an active and valuable contributor to Apache Cloudberry over the past few years. Through his consistent involvement, he has demonstrated strong technical expertise, a collaborative mindset, and a clear commitment to the long-term success of the project.</p>
-<p>Rose has contributed to a wide range of Cloudberry features and improvements, including enhancements to warehouse grammar and numerous bug fixes. Beyond the core repository, Rose has also played an important role in maintaining and improving ecosystem projects closely related to Cloudberry, such as <code>kafka_fdw for Cloudberry</code> and <code>pgvector for Cloudberry</code>.</p>
-<p>In addition to his technical work, Rose has been actively involved in community outreach and advocacy. Notably, he shared Cloudberry-related content at <code>Community Over Code Asia 2025</code> (formerly ApacheCon), helping raise awareness of the project and connect Cloudberry with a wider audience.</p>
-<p>His willingness to engage in discussions, respond to feedback, and support other contributors reflects the collaborative spirit we value deeply in the Apache community.</p>
-<p>After discussion on the private mailing list and a successful vote by the PPMC, Rose was formally invited to become a Cloudberry Committer. This recognition reflects not only his past contributions, but also the community’s trust in his continued involvement and leadership going forward.</p>
-<p>Please join us in welcoming <strong>Rose Duan</strong> as the newest Apache Cloudberry Committer! We look forward to his ongoing contributions and to working together to grow the Cloudberry project and community.</p>
-<p>Welcome aboard, Rose!</p>
-<p>You can find the official announcement on the <a href="https://lists.apache.org/thread/fvnq1bnzwblmpk2zl6vz8hy8f4rc4y1f" target="_blank" rel="noopener noreferrer" class="">Apache mailing list</a>.</p>]]></content>
-        <author>
-            <name>Apache Cloudberry</name>
-        </author>
-        <category label="Announcement" term="Announcement"/>
     </entry>
 </feed>
